@@ -24,6 +24,19 @@ resource "authentik_user" "test_viewer" {
   })
 }
 
+resource "authentik_user" "test_no_permissions" {
+  username  = "test-no-permissions"
+  name      = "No Permissions"
+  email     = "wim.vandenwyngaert+no-permissions@gmail.com"
+  is_active = true
+  type      = "internal"
+  attributes = jsonencode({
+    settings = {
+      locale = ""
+    }
+  })
+}
+
 resource "authentik_group" "testcli_admin" {
   name = "testcli-admin"
   users = [
